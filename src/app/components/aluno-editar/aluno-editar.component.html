@@ -1,0 +1,48 @@
+<div class="container">
+  <button class="btn-voltar" (click)="voltar()">← Voltar</button>
+
+  <h1>Editar Aluno — RA: {{ ra }}</h1>
+
+  <div *ngIf="carregando" class="msg">Carregando...</div>
+
+  <div *ngIf="mensagem" class="msg {{ tipoMensagem === 'sucesso' ? 'sucesso' : 'erro' }}">
+    {{ mensagem }}
+  </div>
+
+  <form *ngIf="!carregando" (ngSubmit)="salvar()">
+    <div class="campo">
+      <label for="nome">Nome do aluno</label>
+      <input id="nome" type="text" [(ngModel)]="nome" name="nome" required placeholder="Nome completo" />
+    </div>
+
+    <h2>Disciplinas</h2>
+
+    <div *ngFor="let d of disciplinas; let i = index" class="disciplina-bloco">
+      <div class="disciplina-header">
+        <strong>Disciplina {{ i + 1 }}</strong>
+        <button type="button" class="btn-remover" (click)="removerDisciplina(i)">Remover</button>
+      </div>
+
+      <div class="campo">
+        <label>Código</label>
+        <input type="text" [(ngModel)]="d.codigo" [name]="'codigo_' + i" required placeholder="Ex: MAT101" />
+      </div>
+      <div class="campo">
+        <label>Nome</label>
+        <input type="text" [(ngModel)]="d.nome" [name]="'nome_' + i" required placeholder="Ex: Matemática" />
+      </div>
+      <div class="campo">
+        <label>Professor</label>
+        <input type="text" [(ngModel)]="d.professor" [name]="'prof_' + i" required placeholder="Ex: Prof. Carlos" />
+      </div>
+    </div>
+
+    <button type="button" class="btn-adicionar" (click)="adicionarDisciplina()">+ Adicionar Disciplina</button>
+
+    <div class="acoes">
+      <button type="submit" class="btn-salvar" [disabled]="salvando">
+        {{ salvando ? 'Salvando...' : 'Salvar Alterações' }}
+      </button>
+    </div>
+  </form>
+</div>

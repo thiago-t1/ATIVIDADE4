@@ -1,0 +1,29 @@
+<div class="container">
+  <button class="btn-voltar" (click)="voltar()">← Voltar</button>
+
+  <h1>Disciplinas do Aluno — RA: {{ ra }}</h1>
+
+  <div *ngIf="carregando" class="msg">Carregando...</div>
+  <div *ngIf="erro" class="msg erro">{{ erro }}</div>
+
+  <div *ngIf="!carregando && !erro">
+    <div *ngIf="disciplinas.length === 0" class="msg">Nenhuma disciplina encontrada.</div>
+
+    <table *ngIf="disciplinas.length > 0">
+      <thead>
+        <tr>
+          <th>Código</th>
+          <th>Nome</th>
+          <th>Professor</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let d of disciplinas">
+          <td>{{ d.codigo }}</td>
+          <td>{{ d.nome }}</td>
+          <td>{{ d.professor }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

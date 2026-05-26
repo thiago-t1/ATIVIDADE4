@@ -1,0 +1,32 @@
+<div class="container">
+  <h1>Alunos Cadastrados</h1>
+
+  <div *ngIf="carregando" class="msg">Carregando...</div>
+  <div *ngIf="erro" class="msg erro">{{ erro }}</div>
+
+  <div *ngIf="!carregando && !erro">
+    <div *ngIf="alunos.length === 0" class="msg">Nenhum aluno encontrado.</div>
+
+    <table *ngIf="alunos.length > 0">
+      <thead>
+        <tr>
+          <th>RA</th>
+          <th>Nome</th>
+          <th>Disciplinas</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let aluno of alunos">
+          <td>{{ aluno.ra }}</td>
+          <td>{{ aluno.nome }}</td>
+          <td>{{ aluno.disciplinas.length }}</td>
+          <td class="acoes">
+            <button class="btn-ver" (click)="verDetalhes(aluno.ra)">Detalhes</button>
+            <button class="btn-editar" (click)="editar(aluno.ra)">Editar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
